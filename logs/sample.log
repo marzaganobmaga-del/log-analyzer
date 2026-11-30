@@ -1,0 +1,15 @@
+2025-01-15 10:00:01 INFO  Application started
+2025-01-15 10:00:05 DEBUG Loading configuration from config.yaml
+2025-01-15 10:00:08 INFO  Database connection established
+2025-01-15 10:01:12 WARNING Slow query detected: 2.3s
+2025-01-15 10:02:45 ERROR Failed to send email: timeout
+2025-01-15 10:03:00 INFO  User login: admin
+2025-01-15 10:04:10 ERROR Database connection lost
+2025-01-15 10:04:15 INFO  Reconnecting to database
+2025-01-15 10:04:20 INFO  Database connection restored
+2025-01-15 10:05:00 CRITICAL Out of memory: killed process
+2025-01-15 10:06:00 INFO  Restart service
+2025-01-15 10:07:00 WARNING Deprecated API used: /v1/old
+2025-01-15 10:08:00 ERROR Validation failed: missing field 'email'
+2025-01-15 10:09:00 INFO  Request processed in 120ms
+2025-01-15 10:10:00 DEBUG Cache hit ratio: 0.87

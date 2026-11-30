@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Анализ {{ filename }}{% endblock %}
+{% block content %}
+<h2>Анализ: {{ filename }}</h2>
+<p><a href="{{ url_for('index') }}">← К списку</a></p>
+
+<section class="stats">
+    <div class="stat"><span>{{ stats.total }}</span>Всего строк</div>
+    {% for lvl, cnt in stats.levels.items() %}
+        <div class="stat level-{{ lvl|lower }}"><span>{{ cnt }}</span>{{ lvl }}</div>
+    {% endfor %}
+</section>
+
+<section class="card">
+    <h3>Фильтры</h3>
+    <form method="get">
+        <select name="level">
+            <option value="">Все уровни</option>
+            {% for lvl in stats.levels.keys() %}
+                <option value="{{ lvl }}" {% if lvl == level %}selected{% endif %}>{{ lvl }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="q" placeholder="Поиск по тексту" value="{{ query }}">
+        <button type="submit">Применить</button>
+        <a class="btn" href="{{ url_for('view', filename=filename) }}">Сбросить</a>
+    </form>
+    <p>Найдено строк: <b>{{ filtered_count }}</b></p>
+</section>
+
+<section class="card">
+    <h3>Топ-10 слов в сообщениях</h3>
+    <ul class="words">
+        {% for w, c in stats.top_words %}
+            <li><b>{{ w }}</b> — {{ c }}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% if stats.errors %}
+<section class="card">
+    <h3>Ошибки (первые {{ stats.errors|length }})</h3>
+    <ul class="errors">
+        {% for e in stats.errors %}
+            <li><code>{{ e.raw }}</code></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="card">
+    <h3>Записи лога</h3>
+    <table class="log-table">
+        <thead><tr><th>#</th><th>Дата</th><th>Уровень</th><th>Сообщение</th></tr></thead>
+        <tbody>
+        {% for e in entries %}
+            <tr class="row-{{ e.level|lower }}">
+                <td>{{ loop.index + (page-1)*50 }}</td>
+                <td>{{ e.date }}</td>
+                <td><span class="badge {{ e.level|lower }}">{{ e.level }}</span></td>
+                <td><code>{{ e.raw }}</code></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if total_pages > 1 %}
+    <nav class="pagination">
+        {% if page > 1 %}
+            <a href="?level={{ level }}&q={{ query }}&page={{ page-1 }}">← Назад</a>
+        {% endif %}
+        <span>Стр. {{ page }} из {{ total_pages }}</span>
+        {% if page < total_pages %}
+            <a href="?level={{ level }}&q={{ query }}&page={{ page+1 }}">Вперёд →</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}
